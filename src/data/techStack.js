@@ -1,0 +1,15 @@
+export const techStack = [
+  { name: 'ROS2', group: 'daily' },
+  { name: 'MoveIt2 · MTC', group: 'learning' },
+  { name: 'ros2_control', group: 'learning' },
+  { name: 'SLAM · Nav2', group: 'learning' },
+  { name: 'Gazebo', group: 'learning' },
+  { name: 'MuJoCo', group: 'learning' },
+  { name: 'Isaac Lab', group: 'learning' },
+  { name: 'LeRobot', group: 'learning' },
+  { name: 'YOLO', group: 'learning' },
+  { name: 'Linux', group: 'daily' },
+  { name: 'Python', group: 'daily' },
+  { name: 'C#', group: 'daily' },
+  { name: 'C++', group: 'daily' },
+]

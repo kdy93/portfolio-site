@@ -1,0 +1,115 @@
+import { useEffect } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { projects } from '../data/projects'
+import MediaPlaceholder from '../components/MediaPlaceholder'
+
+export default function ProjectDetail() {
+  const { id } = useParams()
+  const index = projects.findIndex((p) => p.id === id)
+  const project = projects[index]
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [id])
+
+  if (!project) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
+        <p className="text-neutral-400">프로젝트를 찾을 수 없습니다.</p>
+        <Link to="/#work" className="text-cyan-400 hover:underline">
+          ← Work로 돌아가기
+        </Link>
+      </div>
+    )
+  }
+
+  const prev = projects[index - 1]
+  const next = projects[index + 1]
+
+  return (
+    <article className="px-6 pt-28 pb-24 sm:px-10">
+      <div className="mx-auto max-w-3xl">
+        <Link
+          to="/#work"
+          className="text-sm text-neutral-500 transition hover:text-cyan-300"
+        >
+          ← Featured Projects로 돌아가기
+        </Link>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <span className="text-sm text-neutral-500">{project.period}</span>
+          {project.status === 'lesson' && (
+            <span className="rounded-full bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-300">
+              실패 · 회고
+            </span>
+          )}
+        </div>
+        <h1 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
+          {project.title}
+        </h1>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-md bg-neutral-800/80 px-2.5 py-1 text-xs text-neutral-300"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <MediaPlaceholder
+          label="대표 사진 / 영상 추가 예정"
+          className="mt-10 aspect-video w-full"
+        />
+
+        <div className="mt-12 space-y-12">
+          {project.sections.map((section) => (
+            <section key={section.heading}>
+              <h2 className="text-sm font-semibold tracking-wide text-cyan-300 uppercase">
+                {section.heading}
+              </h2>
+              <p className="mt-3 leading-relaxed text-neutral-300">
+                {section.body}
+              </p>
+            </section>
+          ))}
+        </div>
+
+        {project.media && project.media.length === 0 && (
+          <div className="mt-14">
+            <h2 className="text-sm font-semibold tracking-wide text-cyan-300 uppercase">
+              갤러리
+            </h2>
+            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              <MediaPlaceholder className="aspect-square" label="사진 추가" />
+              <MediaPlaceholder className="aspect-square" label="사진 추가" />
+              <MediaPlaceholder className="aspect-square" label="사진 추가" />
+            </div>
+          </div>
+        )}
+
+        <div className="mt-20 flex items-center justify-between border-t border-neutral-800 pt-8 text-sm">
+          {prev ? (
+            <Link
+              to={`/projects/${prev.id}`}
+              className="text-neutral-400 transition hover:text-cyan-300"
+            >
+              ← {prev.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link
+              to={`/projects/${next.id}`}
+              className="text-right text-neutral-400 transition hover:text-cyan-300"
+            >
+              {next.title} →
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
