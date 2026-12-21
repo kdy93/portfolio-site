@@ -37,7 +37,9 @@ export default function ProjectDetail() {
         </Link>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="text-sm text-neutral-500">{project.period}</span>
+          {!project.role && (
+            <span className="text-sm text-neutral-500">{project.period}</span>
+          )}
           {project.status === 'lesson' && (
             <span className="rounded-full bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-300">
               실패 · 회고
@@ -60,6 +62,17 @@ export default function ProjectDetail() {
             </span>
           ))}
         </div>
+
+        {project.role && (
+          <dl className="mt-8 grid gap-x-6 gap-y-2 rounded-xl border border-neutral-800 bg-neutral-900/40 px-5 py-4 text-sm sm:grid-cols-[auto_1fr]">
+            <dt className="text-neutral-500">소속</dt>
+            <dd className="text-neutral-200">{project.period}</dd>
+            <dt className="text-neutral-500">형태</dt>
+            <dd className="text-neutral-200">{project.role.team}</dd>
+            <dt className="text-neutral-500">담당</dt>
+            <dd className="text-neutral-200">{project.role.part}</dd>
+          </dl>
+        )}
 
         <MediaPlaceholder
           label="대표 사진 / 영상 추가 예정"
