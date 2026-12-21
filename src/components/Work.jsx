@@ -1,21 +1,13 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { projects } from '../data/projects'
 import MediaPlaceholder from './MediaPlaceholder'
 
-const PAGE_SIZE = 4
+const featured = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => a.featured - b.featured)
+const others = projects.filter((p) => !p.featured)
 
 export default function Work() {
-  const [page, setPage] = useState(1)
-  const totalPages = Math.ceil(projects.length / PAGE_SIZE)
-  const start = (page - 1) * PAGE_SIZE
-  const visible = projects.slice(start, start + PAGE_SIZE)
-
-  const goToPage = (p) => {
-    setPage(p)
-    document.getElementById('work')?.scrollIntoView({ block: 'start' })
-  }
-
   return (
     <section id="work" className="px-6 py-28 sm:px-10">
       <div className="mx-auto max-w-5xl">
@@ -26,14 +18,12 @@ export default function Work() {
           Featured Projects
         </h2>
         <p className="mt-4 max-w-xl text-neutral-400">
-          문서화되지 않은 통신 프로토콜을 뜯어보는 일부터, 적성에 안 맞는
-          영역에서 방향을 잃었다가 다시 찾은 일까지 — 최신 프로젝트부터
-          순서대로 정리했습니다. 카드를 클릭하면 자세한 내용을 볼 수
-          있습니다.
+          로봇 시스템 통합과 통신 문제 해결을 중심으로 고른 대표
+          프로젝트입니다. 카드를 클릭하면 문제·과정·결과를 볼 수 있습니다.
         </p>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
-          {visible.map((p) => (
+          {featured.map((p) => (
             <Link
               key={p.id}
               to={`/projects/${p.id}`}
@@ -41,14 +31,11 @@ export default function Work() {
             >
               <MediaPlaceholder className="aspect-video" label="사진/영상 추가 예정" />
               <p className="mt-5 text-xs font-medium text-neutral-500">
-                {p.period}
+                {p.title} · {p.period}
               </p>
-              <h3 className="mt-2 text-lg font-semibold text-white group-hover:text-cyan-300">
-                {p.title}
+              <h3 className="mt-2 text-lg leading-snug font-semibold text-white group-hover:text-cyan-300">
+                {p.headline}
               </h3>
-              <p className="mt-3 leading-relaxed text-neutral-400">
-                {p.summary}
-              </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {p.tags.map((tag) => (
                   <span
@@ -66,39 +53,34 @@ export default function Work() {
           ))}
         </div>
 
-        {totalPages > 1 && (
-          <div className="mt-12 flex items-center justify-center gap-2">
-            <button
-              onClick={() => goToPage(Math.max(1, page - 1))}
-              disabled={page === 1}
-              className="rounded-full px-3 py-1.5 text-sm text-neutral-500 transition hover:text-white disabled:opacity-30 disabled:hover:text-neutral-500"
-              aria-label="이전 페이지"
-            >
-              ←
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-              <button
-                key={p}
-                onClick={() => goToPage(p)}
-                className={`h-8 w-8 rounded-full text-sm font-medium transition ${
-                  p === page
-                    ? 'bg-cyan-400 text-neutral-950'
-                    : 'text-neutral-400 hover:bg-neutral-800 hover:text-white'
-                }`}
+        <h3 className="mt-24 text-xl font-semibold text-white">
+          Other Projects
+        </h3>
+        <ul className="mt-6 divide-y divide-neutral-800 border-y border-neutral-800">
+          {others.map((p) => (
+            <li key={p.id}>
+              <Link
+                to={`/projects/${p.id}`}
+                className="group flex flex-col gap-1 py-4 transition sm:flex-row sm:items-baseline sm:gap-6"
               >
-                {p}
-              </button>
-            ))}
-            <button
-              onClick={() => goToPage(Math.min(totalPages, page + 1))}
-              disabled={page === totalPages}
-              className="rounded-full px-3 py-1.5 text-sm text-neutral-500 transition hover:text-white disabled:opacity-30 disabled:hover:text-neutral-500"
-              aria-label="다음 페이지"
-            >
-              →
-            </button>
-          </div>
-        )}
+                <span className="shrink-0 text-xs text-neutral-500 sm:w-40">
+                  {p.period}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="font-medium text-neutral-200 group-hover:text-cyan-300">
+                    {p.title}
+                  </span>
+                  <span className="mt-1 block text-sm text-neutral-500">
+                    {p.summary}
+                  </span>
+                </span>
+                <span className="shrink-0 text-xs text-neutral-500">
+                  {p.tags[0]}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

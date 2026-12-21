@@ -2,6 +2,8 @@
 export const projects = [
   {
     id: 'unmanned-market',
+    featured: 2,
+    headline: 'YOLO 박스를 학습 입력에 더해, 종류·개수별 픽업을 완성하다',
     title: '실전 프로젝트 — 무인마켓 자동화',
     period: '로보틱스 부트캠프',
     tags: ['Linux 로봇 시스템', 'smolVLA', 'YOLOv8', 'OMX-AI', 'LeRobot'],
@@ -52,6 +54,8 @@ export const projects = [
   },
   {
     id: 'delivery-robot',
+    featured: 1,
+    headline: 'Nav2로 지날 수 없던 협소 구간, 마커 기반 실시간 보정으로 통과하다',
     title: '배달로봇 (Pinky Pro)',
     period: '로보틱스 부트캠프',
     tags: ['Linux 로봇 시스템', 'ROS2 Nav2', 'ArUco', 'Python'],
@@ -150,6 +154,8 @@ export const projects = [
   },
   {
     id: 'vision60-twin',
+    featured: 3,
+    headline: 'ROS2 토픽을 gRPC로 이어, 실물 로봇과 가상 로봇을 동기화하다',
     title: 'Ghost Robotics Vision60 디지털트윈',
     period: '로봇 자동화 솔루션 회사',
     tags: ['Linux 중계 서버', 'ROS2', 'gRPC', 'Vision60', '디지털트윈'],
@@ -225,6 +231,8 @@ export const projects = [
   },
   {
     id: 'tim-sync',
+    featured: 5,
+    headline: '매뉴얼에 없는 CNC 쓰기 통신, 패킷을 해독해 직접 구현하다',
     title: '공구 측정값 CNC 자동 반영 시스템',
     period: '로봇 자동화 솔루션 회사',
     tags: ['Windows 애플리케이션', 'C++', 'MFC', 'Heidenhain LSV-2', 'Siemens DDE', 'Wireshark', 'TCP/IP'],
@@ -261,6 +269,8 @@ export const projects = [
   },
   {
     id: 'doosan-exhibit',
+    featured: 4,
+    headline: '응답 없던 협동로봇 통신, 패킷 헤더에서 원인을 찾다',
     title: '로봇 전시회 자동화 시스템',
     period: '로봇 자동화 솔루션 회사',
     tags: ['Windows 애플리케이션', 'Doosan M1013', 'Modbus TCP', 'Wireshark', 'C#', 'REST API'],
@@ -276,7 +286,7 @@ export const projects = [
       },
       {
         heading: '과정',
-        body: '두산로봇과는 모드버스 TCP, 공구 측정기와는 REST API(HTTP) 통신을 C#으로 구현했습니다. 매뉴얼대로 모드버스 패킷을 구성했는데도 응답이 정상적으로 오지 않아서, 와이어샤크로 PC와 로봇 사이의 실제 TCP 패킷을 캡처해 패킷 구조를 역으로 추론했습니다. 이 과정이 힘들었지만 동시에 가장 재밌었던 기억으로 남아 있습니다. 여기에 더해 공구 데이터를 QR로 출력하는 기능도 구현했는데, QR 프린터 드라이버와 통신해 원하는 데이터를 QR로 뽑아내는 방식이었습니다.',
+        body: '두산로봇과는 모드버스 TCP, 공구 측정기와는 REST API(HTTP) 통신을 C#으로 구현했습니다. 그런데 C# 모드버스 라이브러리로 요청을 보내면 로봇이 정상적으로 응답하지 않았습니다. 코드상으로는 문제가 보이지 않아, 와이어샤크로 PC와 로봇 사이의 실제 TCP 패킷을 캡처해 매뉴얼의 프레임 구조와 바이트 단위로 비교했습니다. 그 결과 라이브러리가 만드는 패킷의 헤더가 규격과 다르게 구성되어 있다는 것을 찾았고, 라이브러리 대신 헤더부터 데이터까지 패킷을 직접 구성해 보내는 방식으로 바꿔 통신을 정상화했습니다. 이 과정이 힘들었지만 동시에 가장 재밌었던 기억으로 남아 있습니다. 여기에 더해 공구 데이터를 QR로 출력하는 기능도 구현했는데, QR 프린터 드라이버와 통신해 원하는 데이터를 QR로 뽑아내는 방식이었습니다.',
       },
       {
         heading: '결과와 배운 점',

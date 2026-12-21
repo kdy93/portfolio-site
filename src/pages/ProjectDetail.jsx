@@ -44,9 +44,12 @@ export default function ProjectDetail() {
             </span>
           )}
         </div>
-        <h1 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
-          {project.title}
+        <h1 className="mt-3 text-3xl leading-tight font-semibold text-white sm:text-4xl">
+          {project.headline ?? project.title}
         </h1>
+        {project.headline && (
+          <p className="mt-3 text-lg text-neutral-400">{project.title}</p>
+        )}
         <div className="mt-4 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
