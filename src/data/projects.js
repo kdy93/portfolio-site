@@ -79,7 +79,7 @@ export const projects = [
     id: 'cot-dataset',
     title: 'CoT 제조·물류 로봇 데이터 구축 사업',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['로봇 학습 데이터 구축', 'ROS2', 'URDF', 'Gazebo', 'MuJoCo', 'RViz2'],
+    tags: ['Linux 로봇 데이터 수집', 'ROS2', 'CAD', 'URDF', 'Gazebo', 'MuJoCo', 'RViz2'],
     summary:
       '정부 지원 데이터 구축 사업의 실무를 처음으로 총괄하며, 사업 기획과 리소스 산정의 중요성을 몸으로 배운 경험.',
     cover: null,
