@@ -4,7 +4,7 @@ export const projects = [
     id: 'unmanned-market',
     title: '실전 프로젝트 — 무인마켓 자동화',
     period: '로보틱스 부트캠프',
-    tags: ['smolVLA', 'YOLOv8', 'OMX-AI', 'LeRobot'],
+    tags: ['Linux 로봇 시스템', 'smolVLA', 'YOLOv8', 'OMX-AI', 'LeRobot'],
     summary:
       '안 해본 역할을 자청했다가 2주간 길을 잃고, 결국 팀과 함께 되찾은 방향.',
     cover: null,
@@ -29,7 +29,7 @@ export const projects = [
     id: 'banana-sort',
     title: '바나나 익음 분류 (Doosan e0509)',
     period: '로보틱스 부트캠프',
-    tags: ['MoveIt2', 'MTC', 'YOLOv8', 'ROS2'],
+    tags: ['Linux 로봇 시스템', 'MoveIt2', 'MTC', 'YOLOv8', 'ROS2'],
     summary:
       'IK 계산은 정확히 구현했지만, "왜 이 방법을 택했는가"를 설명하지 못했던 프로젝트.',
     cover: null,
@@ -54,7 +54,7 @@ export const projects = [
     id: 'delivery-robot',
     title: '배달로봇 (Pinky Pro)',
     period: '로보틱스 부트캠프',
-    tags: ['ROS2 Nav2', 'ArUco', 'Python'],
+    tags: ['Linux 로봇 시스템', 'ROS2 Nav2', 'ArUco', 'Python'],
     summary:
       'nav2로는 통과할 수 없는 협소 공간을, 아루코 마커 폐루프 보정으로 뚫어낸 배달로봇.',
     cover: null,
@@ -79,7 +79,7 @@ export const projects = [
     id: 'cot-dataset',
     title: 'CoT 제조·물류 로봇 데이터 구축 사업',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['사업기획', 'ROS2', '데이터 파이프라인'],
+    tags: ['로봇 학습 데이터 구축', 'ROS2', 'URDF', 'Gazebo', 'MuJoCo', 'RViz2'],
     summary:
       '정부 지원 데이터 구축 사업의 실무를 처음으로 총괄하며, 사업 기획과 리소스 산정의 중요성을 몸으로 배운 경험.',
     cover: null,
@@ -104,7 +104,7 @@ export const projects = [
     id: 'intermold-agent',
     title: '인터몰드 설비통신 에이전트',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['C++', 'HTTP', 'JSON', 'CNC'],
+    tags: ['Windows 콘솔 애플리케이션', 'C++', 'HTTP', 'JSON', 'CNC'],
     summary: '남이 설계한 문자열 파싱 방식의 결함을, 긴 디버깅 끝에 찾아낸 프로젝트.',
     cover: null,
     media: [],
@@ -128,7 +128,7 @@ export const projects = [
     id: 'gitc-phase2',
     title: '생기원 모바일 매니퓰레이터 2차년도',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['시스템 통합', 'HTTP API'],
+    tags: ['Windows 애플리케이션', 'HTTP 서버·클라이언트', '시스템 통합'],
     summary: '1차년도 관제 시스템에 상위 시스템을 더해, 양산 단계까지 완성시킨 프로젝트.',
     cover: null,
     media: [],
@@ -152,7 +152,7 @@ export const projects = [
     id: 'vision60-twin',
     title: 'Ghost Robotics Vision60 디지털트윈',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['ROS2', 'gRPC', 'Vision60', '디지털트윈'],
+    tags: ['Linux 중계 서버', 'ROS2', 'gRPC', 'Vision60', '디지털트윈'],
     summary:
       '사족보행 로봇의 관절 데이터를 실시간으로 가상 공간에 전달하며, ROS2 응용 개발에 대한 확신을 굳힌 프로젝트.',
     cover: null,
@@ -177,7 +177,7 @@ export const projects = [
     id: 'pickup-automation',
     title: '모바일 매니퓰레이터 픽업 자동화',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['협동로봇', '비전 캘리브레이션', 'Modbus'],
+    tags: ['협동로봇 티칭', '비전 캘리브레이션', 'Modbus'],
     summary:
       '108개 지점을 일일이 티칭해 자동화를 완성하고, "이것도 자동화할 수 없을까"라는 질문을 남긴 프로젝트.',
     cover: null,
@@ -202,7 +202,7 @@ export const projects = [
     id: 'turtlebot4-nav2',
     title: '터틀봇4 Nav2 자율주행 (전시회)',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['ROS2', 'Nav2', 'RQT', 'TurtleBot4'],
+    tags: ['Linux 로봇 시스템', 'ROS2', 'Nav2', 'RQT', 'TurtleBot4'],
     summary:
       '창고에 방치돼 있던 터틀봇4를 꺼내 전시회 자율주행을 구현하며, ROS2 응용 개발로 방향을 튼 계기가 된 프로젝트.',
     cover: null,
@@ -263,7 +263,7 @@ export const projects = [
     id: 'doosan-exhibit',
     title: '로봇 전시회 자동화 시스템',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['Doosan M1013', 'Modbus TCP', 'Wireshark', 'C#', 'REST API'],
+    tags: ['Windows 애플리케이션', 'Doosan M1013', 'Modbus TCP', 'Wireshark', 'C#', 'REST API'],
     summary:
       '두산 협동로봇 M1013과 공구 측정기를 엮어, 처음으로 시스템 전체를 혼자 책임진 프로젝트.',
     cover: null,
@@ -288,7 +288,7 @@ export const projects = [
     id: 'gitc-mobile-manipulator',
     title: '생기원 모바일 매니퓰레이터 관제 시스템',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['C++', 'Visual Studio 2015', 'Modbus RTU', '관제 시스템'],
+    tags: ['Windows 애플리케이션', 'C++', 'Visual Studio 2015', 'Modbus RTU', '관제 시스템'],
     summary:
       '기존 로봇 관제 프로그램에 지도 화면과 설비 제어 기능을 얹으며, 시스템 구조를 비판적으로 보는 눈을 키운 프로젝트.',
     cover: null,
@@ -313,7 +313,7 @@ export const projects = [
     id: 'plc-comm',
     title: 'PLC 통신 게이트웨이',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['C#', 'C++', 'PLC', 'Modbus RTU'],
+    tags: ['Windows 애플리케이션', 'C#', 'C++', 'PLC', 'Modbus RTU'],
     summary:
       '처음 다뤄보는 언어로, 매뉴얼만 보고 통신 프로토콜을 처음부터 끝까지 구현한 첫 프로젝트.',
     cover: null,
