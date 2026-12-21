@@ -1,16 +1,21 @@
-import { useEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { projects } from '../data/projects'
-import MediaPlaceholder from '../components/MediaPlaceholder'
+import { useEffect } from "react";
+import { Link, useParams } from "react-router-dom";
+import { projects } from "../data/projects";
+import MediaPlaceholder from "../components/MediaPlaceholder";
+import TimSyncDiagram from "../components/diagrams/TimSyncDiagram";
+
+const diagrams = {
+  "tim-sync": TimSyncDiagram,
+};
 
 export default function ProjectDetail() {
-  const { id } = useParams()
-  const index = projects.findIndex((p) => p.id === id)
-  const project = projects[index]
+  const { id } = useParams();
+  const index = projects.findIndex((p) => p.id === id);
+  const project = projects[index];
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [id])
+    window.scrollTo(0, 0);
+  }, [id]);
 
   if (!project) {
     return (
@@ -20,11 +25,12 @@ export default function ProjectDetail() {
           ← Work로 돌아가기
         </Link>
       </div>
-    )
+    );
   }
 
-  const prev = projects[index - 1]
-  const next = projects[index + 1]
+  const Diagram = diagrams[project.id];
+  const prev = projects[index - 1];
+  const next = projects[index + 1];
 
   return (
     <article className="px-6 pt-28 pb-24 sm:px-10">
@@ -40,7 +46,7 @@ export default function ProjectDetail() {
           {!project.role && (
             <span className="text-sm text-neutral-500">{project.period}</span>
           )}
-          {project.status === 'lesson' && (
+          {project.status === "lesson" && (
             <span className="rounded-full bg-amber-400/10 px-2.5 py-1 text-xs font-medium text-amber-300">
               실패 · 회고
             </span>
@@ -80,22 +86,37 @@ export default function ProjectDetail() {
         />
 
         <div className="mt-12 space-y-12">
-          {project.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="text-sm font-semibold tracking-wide text-cyan-300 uppercase">
-                {section.heading}
-              </h2>
-              {section.lead && (
-                <p className="mt-3 text-lg font-semibold text-neutral-100">
-                  {section.lead}
-                </p>
+          {project.sections.map((section, si) => (
+            <div key={section.heading} className="space-y-12">
+              <section>
+                <h2 className="text-sm font-semibold tracking-wide text-cyan-300 uppercase">
+                  {section.heading}
+                </h2>
+                {section.lead && (
+                  <p className="mt-3 text-lg font-semibold text-neutral-100">
+                    {section.lead}
+                  </p>
+                )}
+                {(Array.isArray(section.body)
+                  ? section.body
+                  : [section.body]
+                ).map((para, i) => (
+                  <p key={i} className="mt-3 leading-relaxed text-neutral-300">
+                    {para}
+                  </p>
+                ))}
+              </section>
+              {si === 0 && Diagram && (
+                <section>
+                  <h2 className="text-sm font-semibold tracking-wide text-cyan-300 uppercase">
+                    시스템 구성
+                  </h2>
+                  <div className="mt-4">
+                    <Diagram />
+                  </div>
+                </section>
               )}
-              {(Array.isArray(section.body) ? section.body : [section.body]).map((para, i) => (
-                <p key={i} className="mt-3 leading-relaxed text-neutral-300">
-                  {para}
-                </p>
-              ))}
-            </section>
+            </div>
           ))}
         </div>
 
@@ -134,5 +155,5 @@ export default function ProjectDetail() {
         </div>
       </div>
     </article>
-  )
+  );
 }
