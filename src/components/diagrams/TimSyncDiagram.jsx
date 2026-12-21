@@ -64,8 +64,8 @@ export default function TimSyncDiagram() {
       <div className="mx-auto max-w-md">
         <Box title="QR 리더기" sub="USB 연결, 스캔하면 Enter 입력 이벤트 발생" />
         <Down />
-        <div className="rounded-lg border border-neutral-700 bg-neutral-900/60 p-3">
-          <p className="text-center text-sm font-medium text-neutral-200">
+        <div className="rounded-lg border border-cyan-400/60 bg-cyan-400/10 p-3">
+          <p className="text-center text-sm font-medium text-cyan-200">
             노트북 (Windows) · 공구 측정값 반영 프로그램
           </p>
           <p className="mt-0.5 text-center text-xs text-neutral-400">C++ / MFC</p>
