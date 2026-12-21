@@ -69,9 +69,11 @@ export default function ProjectDetail() {
               <h2 className="text-sm font-semibold tracking-wide text-cyan-300 uppercase">
                 {section.heading}
               </h2>
-              <p className="mt-3 leading-relaxed text-neutral-300">
-                {section.body}
-              </p>
+              {(Array.isArray(section.body) ? section.body : [section.body]).map((para, i) => (
+                <p key={i} className="mt-3 leading-relaxed text-neutral-300">
+                  {para}
+                </p>
+              ))}
             </section>
           ))}
         </div>
