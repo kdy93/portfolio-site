@@ -227,7 +227,7 @@ export const projects = [
     id: 'tim-sync',
     title: '공구 측정값 CNC 자동 반영 시스템',
     period: '로봇 자동화 솔루션 회사',
-    tags: ['C++', 'MFC', 'Heidenhain LSV-2', 'Siemens DDE', 'Wireshark', 'TCP/IP'],
+    tags: ['Windows 애플리케이션', 'C++', 'MFC', 'Heidenhain LSV-2', 'Siemens DDE', 'Wireshark', 'TCP/IP'],
     summary:
       '공식 문서로 풀리지 않던 CNC 통신 규격을 패킷 분석으로 해독해 직접 구현한 프로젝트.',
     cover: null,
