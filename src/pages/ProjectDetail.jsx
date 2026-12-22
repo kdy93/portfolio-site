@@ -8,12 +8,10 @@ import {
   HeidenhainAttempts,
 } from '../components/diagrams/TimSyncFigures'
 import DoosanDiagram from '../components/diagrams/DoosanDiagram'
-import { ErrorLoop } from '../components/diagrams/DoosanFigures'
 
 const figures = {
   'siemens-network': SiemensNetwork,
   'heidenhain-attempts': HeidenhainAttempts,
-  'error-loop': ErrorLoop,
 }
 
 const diagrams = {
