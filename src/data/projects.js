@@ -7,7 +7,7 @@ export const projects = [
     title: '실전 프로젝트 — 무인마켓 자동화',
     period: '로보틱스 부트캠프',
     role: { team: '팀 프로젝트', part: '로봇팔 픽업 파트 — 모방학습 데이터 수집·학습, YOLO 박스 입력 적용, smolVLA 전환' },
-    tags: ['Linux 로봇 시스템', 'smolVLA', 'YOLOv8', 'OMX-AI', 'LeRobot'],
+    tags: ['LeRobot', 'YOLOv8', 'smolVLA', 'OMX-AI'],
     summary:
       '안 해본 역할을 자청했다가 2주간 길을 잃고, 결국 팀과 함께 되찾은 방향.',
     cover: null,
@@ -33,7 +33,7 @@ export const projects = [
     title: '바나나 익음 분류 (Doosan e0509)',
     period: '로보틱스 부트캠프',
     role: { team: '팀 프로젝트', part: '인식 좌표를 로봇 동작으로 옮기는 파트 — MoveIt2·MTC 경로계획, 두산 e0509 관절·그리퍼 제어' },
-    tags: ['Linux 로봇 시스템', 'MoveIt2', 'MTC', 'YOLOv8', 'ROS2'],
+    tags: ['ROS2', 'MoveIt2', 'MTC', 'YOLOv8'],
     summary:
       'IK 계산은 정확히 구현했지만, "왜 이 방법을 택했는가"를 설명하지 못했던 프로젝트.',
     cover: null,
@@ -61,7 +61,7 @@ export const projects = [
     title: '배달로봇 (Pinky Pro)',
     period: '로보틱스 부트캠프',
     role: { team: '팀 프로젝트', part: '통합 관제 컨트롤러, Nav2 주행, 마커 기반 협소 구간 주행' },
-    tags: ['Linux 로봇 시스템', 'ROS2 Nav2', 'ArUco', 'Python'],
+    tags: ['ROS2 Nav2', 'ArUco', 'Python'],
     summary:
       'nav2로는 통과할 수 없는 협소 공간을, 아루코 마커 폐루프 보정으로 뚫어낸 배달로봇.',
     cover: null,
@@ -87,7 +87,7 @@ export const projects = [
     title: 'CoT 제조·물류 로봇 데이터 구축 사업',
     period: '로봇 자동화 솔루션 회사',
     role: { team: '산학 공동 사업', part: '사업계획서 작성, 실제·가상 환경 CAD·로봇 상태 데이터 수집' },
-    tags: ['Linux 로봇 데이터 수집', 'ROS2', 'CAD', 'URDF', 'Gazebo', 'MuJoCo', 'RViz2'],
+    tags: ['ROS2', '로봇 데이터 수집', 'CAD', 'URDF', 'Gazebo', 'MuJoCo', 'RViz2'],
     summary:
       '정부 지원 데이터 구축 사업의 실무를 처음으로 총괄하며, 사업 기획과 리소스 산정의 중요성을 몸으로 배운 경험.',
     cover: null,
@@ -165,7 +165,7 @@ export const projects = [
     title: 'Ghost Robotics Vision60 디지털트윈',
     period: '로봇 자동화 솔루션 회사',
     role: { team: '외주사 협업', part: 'ROS2 토픽을 gRPC로 전달하는 중계 서버 (렌더링은 외주사 담당)' },
-    tags: ['Linux 중계 서버', 'ROS2', 'gRPC', 'Vision60', '디지털트윈'],
+    tags: ['ROS2', '중계 서버', 'gRPC', 'Vision60', '디지털트윈'],
     summary:
       '사족보행 로봇의 관절 데이터를 실시간으로 가상 공간에 전달하며, ROS2 응용 개발에 대한 확신을 굳힌 프로젝트.',
     cover: null,
@@ -217,7 +217,7 @@ export const projects = [
     title: '터틀봇4 Nav2 자율주행 (전시회)',
     period: '로봇 자동화 솔루션 회사',
     role: { team: '개인 과제', part: '터틀봇4 Nav2 자율주행 구현과 전시회 시연' },
-    tags: ['Linux 로봇 시스템', 'ROS2', 'Nav2', 'RQT', 'TurtleBot4'],
+    tags: ['ROS2', 'Nav2', 'RQT', 'TurtleBot4'],
     summary:
       '창고에 방치돼 있던 터틀봇4를 꺼내 전시회 자율주행을 구현하며, ROS2 응용 개발로 방향을 튼 계기가 된 프로젝트.',
     cover: null,
