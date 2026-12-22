@@ -311,7 +311,7 @@ export const projects = [
   {
     id: 'doosan-exhibit',
     featured: 4,
-    headline: '혼자 만든 로봇 셀을 2년간 매일 돌리며, 멈추는 원인을 하나씩 고치다',
+    headline: '협동로봇 셀의 통합 제어를 혼자 맡아, 2년간 매일 돌리며 멈추는 원인을 고치다',
     title: '협동로봇 공구 측정 자동화 셀',
     period: '로봇 자동화 솔루션 회사',
     role: {
