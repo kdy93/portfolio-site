@@ -40,9 +40,83 @@ export function SiemensNetwork() {
       </div>
       <div className="mt-3 flex flex-col items-center gap-1 text-xs text-neutral-500">
         <span>↑ 공유기에 함께 연결</span>
-        <Node tone="bad">✕ 다른 네트워크 · 장비와 같은 IP 중복 할당 → 분리</Node>
+        <Node tone="bad">
+          ✕ 다른 네트워크 · 장비와 같은 IP 중복 할당 → 분리
+        </Node>
       </div>
     </Frame>
+  )
+}
+
+// QRCodeDlg.cpp에 넣은 실제 바이트 (캡처한 패킷을 해석한 값)
+const packets = [
+  {
+    step: '로그인',
+    len: '00 00 00 08',
+    cmd: '41 5F 4C 47',
+    ascii: 'A_LG',
+    data: 'INSPECT',
+  },
+  {
+    step: '파일 요청',
+    len: '00 00 00 12',
+    cmd: '52 5F 46 4C',
+    ascii: 'R_FL',
+    data: 'TNC:\\table\\tool.t',
+  },
+  {
+    step: '분할 전송',
+    len: '00 00 0A 97',
+    cmd: '53 5F 46 4C',
+    ascii: 'S_FL',
+    data: '공구 파일 조각 (2,711바이트)',
+  },
+  {
+    step: '완료 확인',
+    len: '00 00 00 00',
+    cmd: '54 5F 4F 4B',
+    ascii: 'T_OK',
+    data: '정상 응답',
+  },
+]
+
+function PacketTable() {
+  return (
+    <div className="mt-5">
+      <p className="mb-2 text-center text-xs text-neutral-400">
+        캡처한 패킷을 해석해 코드에 넣은 실제 바이트
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[520px] border-separate border-spacing-y-1 text-left text-xs">
+          <thead className="text-neutral-500">
+            <tr>
+              <th className="px-2 font-normal">단계</th>
+              <th className="px-2 font-normal">데이터 길이 (4바이트)</th>
+              <th className="px-2 font-normal">명령어 (4바이트)</th>
+              <th className="px-2 font-normal">데이터</th>
+            </tr>
+          </thead>
+          <tbody>
+            {packets.map((p) => (
+              <tr key={p.step} className="bg-neutral-900/60">
+                <td className="rounded-l-md px-2 py-1.5 text-neutral-300">
+                  {p.step}
+                </td>
+                <td className="px-2 py-1.5 font-mono text-neutral-400">
+                  {p.len}
+                </td>
+                <td className="px-2 py-1.5 font-mono text-cyan-200">
+                  {p.cmd} <span className="text-cyan-400">"{p.ascii}"</span>
+                </td>
+                <td className="rounded-r-md px-2 py-1.5 font-mono text-neutral-300">
+                  {p.data}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   )
 }
 
@@ -87,15 +161,7 @@ export function HeidenhainAttempts() {
           </li>
         ))}
       </ol>
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-        <Node tone="good">로그인</Node>
-        <Arrow />
-        <Node tone="good">파일 요청</Node>
-        <Arrow />
-        <Node tone="good">분할 전송</Node>
-        <Arrow />
-        <Node tone="good">완료 확인</Node>
-      </div>
+      <PacketTable />
     </Frame>
   )
 }

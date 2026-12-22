@@ -248,8 +248,12 @@ export const projects = [
     tags: ['Windows 애플리케이션', 'C++', 'MFC', 'Heidenhain LSV-2', 'Siemens DDE', 'Wireshark', 'TCP/IP'],
     summary:
       'SDK로도 풀리지 않던 CNC 공구 데이터 쓰기를 패킷 분석으로 직접 구현한 프로젝트.',
-    cover: null,
-    media: [],
+    cover: '/images/projects/tim-sync/cover.jpg',
+    media: [
+      { src: '/images/projects/tim-sync/fanuc-tool-table.jpg', caption: 'FANUC 컨트롤러 공구 보정 화면' },
+      { src: '/images/projects/tim-sync/qr-labels.jpg', caption: '공구 측정값 QR 출력 예시' },
+      { src: '/images/projects/tim-sync/dde-tester.jpg', caption: 'DDE 통신 테스트 도구로 공구 데이터 주소를 시험하던 화면' },
+    ],
     video: null,
     sections: [
       {
@@ -273,12 +277,19 @@ export const projects = [
             tag: 'Siemens',
             title: '값이 안 써진 게 아니라, 다른 공구를 보고 있었다',
             text: '쓰기 주소는 정확했습니다. 컨트롤러가 공구를 번호가 아닌 이름순으로 보여 줘서, 목록의 행 번호를 공구 번호로 착각한 것이 원인이었습니다. 실제 번호로 다시 검증해 쓰기 성공을 확인했습니다.',
+            images: [
+              { src: '/images/projects/tim-sync/siemens-tool-table.jpg', caption: '공구 목록이 공구 이름(21, 23, 25…)순으로 정렬돼, 행 순서가 공구 번호와 일치하지 않음' },
+              { src: '/images/projects/tim-sync/siemens-variable.jpg', caption: '컨트롤러의 변수 목록에서 공구 보정값 주소(edgeData)와 인자를 확인한 화면' },
+            ],
           },
           {
             tag: 'Heidenhain',
             title: 'SDK가 막힌 곳에서, 패킷으로 직접 구현하다',
             text: '제조사 SDK 샘플은 이식해도, 직접 빌드해도 파일 전송이 끝까지 되지 않았습니다. 그래서 정상 동작하는 샘플 실행 파일의 패킷을 Wireshark로 캡처해 통신 순서를 해석하고, C++ 소켓으로 직접 구현했습니다. 협동로봇 통신을 패킷 분석으로 풀었던 경험에서 나온 방법입니다.',
             figure: 'heidenhain-attempts',
+            images: [
+              { src: '/images/projects/tim-sync/heidenhain-tool-file.jpg', caption: '직접 구현한 통신으로 내려받고 다시 올린 공구 목록 파일(TNC:\\table\\tool.t)' },
+            ],
           },
         ],
       },

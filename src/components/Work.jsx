@@ -18,8 +18,8 @@ export default function Work() {
           Featured Projects
         </h2>
         <p className="mt-4 max-w-xl text-neutral-400">
-          로봇 시스템 통합과 통신 문제 해결을 중심으로 고른 대표
-          프로젝트입니다. 카드를 클릭하면 문제·과정·결과를 볼 수 있습니다.
+          로봇 시스템 통합과 통신 문제 해결을 중심으로 고른 대표 프로젝트입니다.
+          카드를 클릭하면 문제·과정·결과를 볼 수 있습니다.
         </p>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
@@ -29,7 +29,18 @@ export default function Work() {
               to={`/projects/${p.id}`}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 transition hover:border-cyan-400/40 hover:bg-neutral-900/70"
             >
-              <MediaPlaceholder className="aspect-video" label="사진/영상 추가 예정" />
+              {p.cover ? (
+                <img
+                  src={p.cover}
+                  alt={p.title}
+                  className="aspect-video w-full rounded-xl border border-neutral-800 object-cover"
+                />
+              ) : (
+                <MediaPlaceholder
+                  className="aspect-video"
+                  label="사진/영상 추가 예정"
+                />
+              )}
               <p className="mt-5 text-xs font-medium text-neutral-500">
                 {p.title} · {p.period}
               </p>

@@ -17,6 +17,26 @@ const diagrams = {
   'tim-sync': TimSyncDiagram,
 }
 
+function Photo({ src, caption, square }) {
+  return (
+    <figure>
+      <a href={src} target="_blank" rel="noreferrer">
+        <img
+          src={src}
+          alt={caption}
+          loading="lazy"
+          className={`w-full rounded-lg border border-neutral-800 transition hover:border-cyan-400/40 ${square ? 'aspect-square object-cover' : ''}`}
+        />
+      </a>
+      {caption && (
+        <figcaption className="mt-2 text-xs leading-relaxed text-neutral-500">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
 export default function ProjectDetail() {
   const { id } = useParams()
   const index = projects.findIndex((p) => p.id === id)
@@ -89,10 +109,18 @@ export default function ProjectDetail() {
           </dl>
         )}
 
-        <MediaPlaceholder
-          label="대표 사진 / 영상 추가 예정"
-          className="mt-10 aspect-video w-full"
-        />
+        {project.cover ? (
+          <img
+            src={project.cover}
+            alt={project.title}
+            className="mt-10 w-full rounded-xl border border-neutral-800"
+          />
+        ) : (
+          <MediaPlaceholder
+            label="대표 사진 / 영상 추가 예정"
+            className="mt-10 aspect-video w-full"
+          />
+        )}
 
         <div className="mt-12 space-y-12">
           {project.sections.map((section, si) => (
@@ -135,6 +163,15 @@ export default function ProjectDetail() {
                         {para.text}
                       </p>
                       {Figure && <Figure />}
+                      {para.images && (
+                        <div
+                          className={`mt-4 grid gap-4 ${para.images.length > 1 ? 'sm:grid-cols-2' : 'sm:mx-auto sm:max-w-md'}`}
+                        >
+                          {para.images.map((img) => (
+                            <Photo key={img.src} {...img} />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )
                 })}
@@ -152,6 +189,19 @@ export default function ProjectDetail() {
             </div>
           ))}
         </div>
+
+        {project.media && project.media.length > 0 && (
+          <div className="mt-14">
+            <h2 className="text-sm font-semibold tracking-wide text-cyan-300 uppercase">
+              갤러리
+            </h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {project.media.map((img) => (
+                <Photo key={img.src} {...img} square />
+              ))}
+            </div>
+          </div>
+        )}
 
         {project.media && project.media.length === 0 && (
           <div className="mt-14">
