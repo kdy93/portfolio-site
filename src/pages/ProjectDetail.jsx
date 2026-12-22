@@ -7,14 +7,18 @@ import {
   SiemensNetwork,
   HeidenhainAttempts,
 } from '../components/diagrams/TimSyncFigures'
+import DoosanDiagram from '../components/diagrams/DoosanDiagram'
+import { ErrorLoop } from '../components/diagrams/DoosanFigures'
 
 const figures = {
   'siemens-network': SiemensNetwork,
   'heidenhain-attempts': HeidenhainAttempts,
+  'error-loop': ErrorLoop,
 }
 
 const diagrams = {
   'tim-sync': TimSyncDiagram,
+  'doosan-exhibit': DoosanDiagram,
 }
 
 function Photo({ src, caption, square }) {
@@ -106,6 +110,12 @@ export default function ProjectDetail() {
             <dd className="text-neutral-200">{project.role.team}</dd>
             <dt className="text-neutral-500">담당</dt>
             <dd className="text-neutral-200">{project.role.part}</dd>
+            {project.role.duration && (
+              <>
+                <dt className="text-neutral-500">기간</dt>
+                <dd className="text-neutral-200">{project.role.duration}</dd>
+              </>
+            )}
           </dl>
         )}
 
