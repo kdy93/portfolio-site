@@ -320,6 +320,11 @@ export const projects = [
             text: '제조사 SDK 샘플은 이식해도, 직접 빌드해도 파일 전송이 끝까지 되지 않았습니다. 그래서 정상 동작하는 샘플 실행 파일의 패킷을 Wireshark로 캡처해 통신 순서를 해석하고, C++ 소켓으로 직접 구현했습니다. 협동로봇 통신을 패킷 분석으로 풀었던 경험에서 나온 방법입니다.',
             figure: 'heidenhain-attempts',
             images: [
+              {
+                src: '/images/projects/tim-sync/heidenhain-wireshark.png',
+                caption: 'QR 연동 프로그램 테스트 중 Wireshark로 캡처한 실제 화면. 130번 패킷이 업로드 시작 명령(C_FL)과 공구 파일 경로이고, 이어서 파일 내용 조각(S_FL)과 확인(T_OK)이 번갈아 오갑니다.',
+                wide: true,
+              },
               { src: '/images/projects/tim-sync/heidenhain-tool-file.jpg', caption: '직접 구현한 통신으로 내려받고 다시 올린 공구 목록 파일(TNC:\\table\\tool.t)' },
             ],
           },

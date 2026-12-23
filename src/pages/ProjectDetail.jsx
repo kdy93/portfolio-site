@@ -173,15 +173,29 @@ export default function ProjectDetail() {
                         {para.text}
                       </p>
                       {Figure && <Figure />}
-                      {para.images && (
-                        <div
-                          className={`mt-4 grid gap-4 ${para.images.length > 2 ? 'sm:grid-cols-3' : para.images.length > 1 ? 'sm:grid-cols-2' : 'sm:mx-auto sm:max-w-md'}`}
-                        >
-                          {para.images.map((img) => (
-                            <Photo key={img.src} {...img} />
-                          ))}
-                        </div>
-                      )}
+                      {para.images &&
+                        (para.images.some((img) => img.wide) ? (
+                          <div className="mt-4 space-y-6">
+                            {para.images.map((img) => (
+                              <div
+                                key={img.src}
+                                className={
+                                  img.wide ? '' : 'sm:mx-auto sm:max-w-md'
+                                }
+                              >
+                                <Photo {...img} />
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div
+                            className={`mt-4 grid gap-4 ${para.images.length > 2 ? 'sm:grid-cols-3' : para.images.length > 1 ? 'sm:grid-cols-2' : 'sm:mx-auto sm:max-w-md'}`}
+                          >
+                            {para.images.map((img) => (
+                              <Photo key={img.src} {...img} />
+                            ))}
+                          </div>
+                        ))}
                     </div>
                   )
                 })}

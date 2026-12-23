@@ -58,10 +58,24 @@ const packets = [
     data: 'INSPECT',
   },
   {
+    step: '파일 접근 로그인',
+    len: '00 00 00 05',
+    cmd: '41 5F 4C 47',
+    ascii: 'A_LG',
+    data: 'FILE',
+  },
+  {
     step: '파일 요청',
     len: '00 00 00 12',
     cmd: '52 5F 46 4C',
     ascii: 'R_FL',
+    data: 'TNC:\\table\\tool.t',
+  },
+  {
+    step: '업로드 시작',
+    len: '00 00 00 12',
+    cmd: '43 5F 46 4C',
+    ascii: 'C_FL',
     data: 'TNC:\\table\\tool.t',
   },
   {
