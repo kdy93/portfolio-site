@@ -173,7 +173,7 @@ export default function ProjectDetail() {
                       {Figure && <Figure />}
                       {para.images && (
                         <div
-                          className={`mt-4 grid gap-4 ${para.images.length > 1 ? 'sm:grid-cols-2' : 'sm:mx-auto sm:max-w-md'}`}
+                          className={`mt-4 grid gap-4 ${para.images.length > 2 ? 'sm:grid-cols-3' : para.images.length > 1 ? 'sm:grid-cols-2' : 'sm:mx-auto sm:max-w-md'}`}
                         >
                           {para.images.map((img) => (
                             <Photo key={img.src} {...img} />

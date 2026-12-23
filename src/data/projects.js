@@ -322,8 +322,21 @@ export const projects = [
     tags: ['Windows 애플리케이션', 'C#', 'Doosan M1013', 'Modbus TCP', 'REST API', 'Wireshark'],
     summary:
       '혼자 만든 협동로봇 공구 측정 셀을 2년간 상시 구동하며 유지보수한 프로젝트.',
-    cover: null,
-    media: [],
+    cover: '/images/projects/doosan-exhibit/cover.jpg',
+    media: [
+      {
+        src: '/images/projects/doosan-exhibit/tool-select.jpg',
+        caption: '측정 전 화면에서 측정할 공구를 선택 (선택한 공구는 초록색으로 표시)',
+      },
+      {
+        src: '/images/projects/doosan-exhibit/tool-rack.jpg',
+        caption: '실제 공구 랙. 화면의 배치와 같은 위치에 공구가 놓임',
+      },
+      {
+        src: '/images/projects/doosan-exhibit/measure-screen.jpg',
+        caption: '측정이 끝난 공구의 직경(D)·길이(L) 표시 화면',
+      },
+    ],
     video: null,
     sections: [
       {
@@ -346,6 +359,20 @@ export const projects = [
             tag: '로봇',
             title: '빡빡한 공차의 충돌 정지, 구역을 한정해 민감도를 낮추다',
             text: '랙과 측정기 어댑터는 공구가 거의 딱 맞게 들어가는 공차라, 직접교시로 위치를 잡아도 재배치 후나 장기 구동 중에 간헐적으로 충돌 감지로 멈췄습니다. 로봇 전체의 민감도를 낮추면 사람과 부딪혔을 때 반응이 둔해지므로, 공구를 끼우는 지점 주변에만 직육면체·원기둥 형태의 민감도 감소 구역을 설정했습니다. 이후 재티칭 뒤의 충돌 정지가 눈에 띄게 줄었습니다.',
+            images: [
+              {
+                src: '/images/projects/doosan-exhibit/rack-pick.jpg',
+                caption: '공구 랙에서 공구를 꺼내는 지점',
+              },
+              {
+                src: '/images/projects/doosan-exhibit/insert-side.jpg',
+                caption: '측정기 어댑터에 공구를 끼우는 지점',
+              },
+              {
+                src: '/images/projects/doosan-exhibit/pendant-collision.jpg',
+                caption: '티칭 펜던트의 충돌 감지 보호정지 화면',
+              },
+            ],
           },
         ],
       },
@@ -355,6 +382,16 @@ export const projects = [
           {
             title: '2년간 상시 구동, 전시회마다 출품',
             text: '사내 테스트베드에서 근무시간 내내 반복 구동하면서, 전시회가 열릴 때마다 출품해 시연했습니다. 상품화를 위해 측정값 QR을 프로그램에서 직접 출력하는 QR 프린터 연동, 버튼으로 현재 상태를 기록하는 에러 로깅 창 같은 기능도 더했습니다.',
+            images: [
+              {
+                src: '/images/projects/doosan-exhibit/exhibition.jpg',
+                caption: '전시회 현장에서 구동 중인 셀',
+              },
+              {
+                src: '/images/projects/doosan-exhibit/qr-print.jpg',
+                caption: '측정값 QR을 프로그램에서 바로 출력',
+              },
+            ],
           },
           {
             title: '프로그램은 장비가 멈춘 것을 알지 못했다',
