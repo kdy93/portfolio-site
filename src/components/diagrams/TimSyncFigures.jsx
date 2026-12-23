@@ -136,9 +136,13 @@ function PacketTable() {
 
 export function HeidenhainAttempts() {
   const steps = [
-    { label: 'SDK 샘플 코드 이식', result: '컴파일 오류 800줄+', tone: 'bad' },
     {
-      label: 'SDK 샘플 직접 빌드',
+      label: '샘플 코드를 내 프로그램에 이식',
+      result: '컴파일 오류 800줄+',
+      tone: 'bad',
+    },
+    {
+      label: '샘플 프로젝트를 통째로 빌드',
       result: '파일 내려받기 5줄에서 멈춤, 파일 업로드도 불가',
       tone: 'bad',
     },
