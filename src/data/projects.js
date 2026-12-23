@@ -173,7 +173,7 @@ export const projects = [
       '사족보행 로봇의 상태 데이터를 가상 공간으로 실시간 중계해, 실물과 가상 로봇을 함께 움직인 프로젝트.',
     cover: '/images/projects/vision60-twin/cover.jpg',
     coverCaption:
-      '왼쪽은 실물 로봇, 오른쪽은 외주사가 렌더링한 디지털트윈 화면입니다. 같은 조종을 두 화면에서 각각 촬영했습니다.',
+      '왼쪽은 실물 로봇, 오른쪽은 외주사가 렌더링한 디지털트윈 화면입니다.',
     media: [
       { src: '/images/projects/vision60-twin/robot.jpg', caption: '실물 Vision60' },
       { src: '/images/projects/vision60-twin/render.jpg', caption: '외주사가 렌더링한 디지털트윈 화면' },
@@ -222,7 +222,7 @@ export const projects = [
               src: '/images/projects/vision60-twin/sync-demo.mp4',
               poster: '/images/projects/vision60-twin/sync-demo-poster.jpg',
               caption:
-                '시연 영상(12초). 왼쪽은 실물 로봇, 오른쪽은 디지털트윈 화면이며, 같은 조종을 각각 촬영한 영상을 나란히 붙였습니다.',
+                '시연 영상(24초). 왼쪽은 실물 로봇, 오른쪽은 디지털트윈 화면이며, 따로 녹화한 두 영상을 움직임에 맞춰 나란히 붙였습니다.',
             },
           },
           {
