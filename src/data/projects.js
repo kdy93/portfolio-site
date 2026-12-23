@@ -164,7 +164,7 @@ export const projects = [
     headline: 'ROS2 토픽을 gRPC로 이어, 실물 로봇과 가상 로봇을 동기화하다',
     title: 'Ghost Robotics Vision60 디지털트윈',
     period: '로봇 자동화 솔루션 회사',
-    role: { team: '외주사 협업', part: 'ROS2 토픽을 gRPC로 전달하는 중계 서버 (렌더링은 외주사 담당)' },
+    role: { team: '외주사 협업', part: '중계 서버 — 로봇 상태 데이터를 디지털트윈 렌더링 서버로 실시간 전송 (렌더링 화면은 외주사 담당)' },
     tags: ['ROS2', '중계 서버', 'gRPC', 'Vision60', '디지털트윈'],
     summary:
       '사족보행 로봇의 관절 데이터를 실시간으로 가상 공간에 전달하며, ROS2 응용 개발에 대한 확신을 굳힌 프로젝트.',
