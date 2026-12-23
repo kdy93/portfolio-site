@@ -171,7 +171,7 @@ export const projects = [
     tags: ['ROS2', '중계 서버', 'Protobuf', 'UDP', 'Vision60', '디지털트윈'],
     summary:
       '사족보행 로봇의 상태 데이터를 가상 공간으로 실시간 중계해, 실물과 가상 로봇을 함께 움직인 프로젝트.',
-    cover: null,
+    cover: '/images/projects/vision60-twin/cover.jpg',
     media: [],
     video: null,
     sections: [
