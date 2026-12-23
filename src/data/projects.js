@@ -167,6 +167,7 @@ export const projects = [
     role: {
       team: '외주사 협업',
       part: '중계 서버 — 로봇 상태 데이터를 디지털트윈 렌더링 서버로 실시간 전송 (렌더링 화면은 외주사 담당)',
+      duration: '2024.12 ~ 2026.02 (시범 구축 후 전시회 출품 병행)',
     },
     tags: ['ROS2', '중계 서버', 'Protobuf', 'UDP', 'Vision60', '디지털트윈'],
     summary:
