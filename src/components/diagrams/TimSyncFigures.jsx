@@ -139,7 +139,7 @@ export function HeidenhainAttempts() {
     { label: 'SDK 샘플 코드 이식', result: '컴파일 오류 800줄+', tone: 'bad' },
     {
       label: 'SDK 샘플 직접 빌드',
-      result: '파일 5줄에서 멈춤, 업로드 불가',
+      result: '파일 내려받기 5줄에서 멈춤, 파일 업로드도 불가',
       tone: 'bad',
     },
     {
