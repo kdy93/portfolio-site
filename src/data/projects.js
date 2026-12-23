@@ -172,6 +172,8 @@ export const projects = [
     summary:
       '사족보행 로봇의 상태 데이터를 가상 공간으로 실시간 중계해, 실물과 가상 로봇을 함께 움직인 프로젝트.',
     cover: '/images/projects/vision60-twin/cover.jpg',
+    coverCaption:
+      '왼쪽은 실물 로봇, 오른쪽은 외주사가 렌더링한 디지털트윈 화면입니다. 같은 조종을 두 화면에서 각각 촬영했습니다.',
     media: [],
     video: null,
     sections: [
@@ -209,6 +211,12 @@ export const projects = [
           {
             title: '실물과 가상 로봇의 동기화 시연',
             text: '조이스틱으로 움직인 실물 로봇을 가상 로봇이 위치·방향, 이동 속도, 자세까지 따라 움직이는 시연을 완성했습니다. 배터리 잔량도 화면에 표시했습니다.',
+            video: {
+              src: '/images/projects/vision60-twin/sync-demo.mp4',
+              poster: '/images/projects/vision60-twin/sync-demo-poster.jpg',
+              caption:
+                '시연 영상(12초). 왼쪽은 실물 로봇, 오른쪽은 디지털트윈 화면이며, 같은 조종을 각각 촬영한 영상을 나란히 붙였습니다.',
+            },
           },
           {
             title: 'CAD 데이터를 넘길 수 없는 조건에서의 관절 연동',

@@ -120,11 +120,18 @@ export default function ProjectDetail() {
         )}
 
         {project.cover ? (
-          <img
-            src={project.cover}
-            alt={project.title}
-            className="mt-10 w-full rounded-xl border border-neutral-800"
-          />
+          <figure className="mt-10">
+            <img
+              src={project.cover}
+              alt={project.title}
+              className="w-full rounded-xl border border-neutral-800"
+            />
+            {project.coverCaption && (
+              <figcaption className="mt-2 text-xs leading-relaxed text-neutral-500">
+                {project.coverCaption}
+              </figcaption>
+            )}
+          </figure>
         ) : (
           <MediaPlaceholder
             label="대표 사진 / 영상 추가 예정"
@@ -173,6 +180,25 @@ export default function ProjectDetail() {
                         {para.text}
                       </p>
                       {Figure && <Figure />}
+                      {para.video && (
+                        <figure className="mt-4">
+                          <video
+                            src={para.video.src}
+                            poster={para.video.poster}
+                            controls
+                            muted
+                            loop
+                            playsInline
+                            preload="none"
+                            className="w-full rounded-lg border border-neutral-800"
+                          />
+                          {para.video.caption && (
+                            <figcaption className="mt-2 text-xs leading-relaxed text-neutral-500">
+                              {para.video.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      )}
                       {para.images &&
                         (para.images.some((img) => img.wide) ? (
                           <div className="mt-4 space-y-6">
