@@ -322,7 +322,7 @@ export const projects = [
             images: [
               {
                 src: '/images/projects/tim-sync/heidenhain-wireshark.png',
-                caption: 'QR 연동 프로그램 테스트 중 Wireshark로 캡처한 실제 화면. 130번 패킷이 업로드 시작 명령(C_FL)과 공구 파일 경로이고, 이어서 파일 내용 조각(S_FL)과 확인(T_OK)이 번갈아 오갑니다.',
+                caption: '정상 동작하던 예제 프로그램의 통신을 Wireshark로 캡처한 실제 화면. 130번 패킷이 업로드 시작 명령(C_FL)과 공구 파일 경로이고, 이어서 파일 내용 조각(S_FL)과 확인(T_OK)이 번갈아 오갑니다.',
                 wide: true,
               },
               { src: '/images/projects/tim-sync/heidenhain-tool-file.jpg', caption: '직접 구현한 통신으로 내려받고 다시 올린 공구 목록 파일(TNC:\\table\\tool.t)' },
