@@ -97,7 +97,7 @@ export const projects = [
           {
             tag: '마커',
             title: '통로 안은 직접 제어로 전환',
-            text: '강사님의 조언을 받아 통로 앞까지만 Nav2에 맡겼습니다. 구간 끝의 마커를 solvePnP로 측정하고 로봇 기준 좌표로 변환해 전진 거리를 구했습니다. 90도 회전은 오도메트리 각도를 피드백하는 P제어로 구현했습니다(허용 오차 2도).',
+            text: '강사님의 조언을 받아 통로 앞까지만 Nav2에 맡겼습니다. 카메라는 제공받은 Flask 예제를 바탕으로 마커 측정 서버를 만들어 HTTP로 연결했습니다. 구간 끝의 마커를 solvePnP로 측정하고 로봇 기준 좌표로 변환해 전진 거리를 구했습니다. 90도 회전은 오도메트리 각도를 피드백하는 P제어로 구현했습니다(허용 오차 2도).',
             video: {
               src: '/images/projects/delivery-robot/marker-run.mp4',
               poster: '/images/projects/delivery-robot/marker-run-poster.jpg',
