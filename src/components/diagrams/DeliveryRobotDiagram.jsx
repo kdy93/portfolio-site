@@ -8,7 +8,7 @@ export default function DeliveryRobotDiagram() {
         <Down />
         <div className="rounded-lg border border-cyan-400/60 bg-cyan-400/10 p-3">
           <p className="text-center text-sm font-medium text-cyan-200">
-            태스크 매니저 (상태 머신)
+            배달 작업 흐름 제어 (상태 머신)
           </p>
           <p className="mt-2 text-center text-xs leading-relaxed text-neutral-300">
             요청 대기 → 배달지로 주행 → 수령 대기 → 후진·복귀
@@ -34,6 +34,18 @@ export default function DeliveryRobotDiagram() {
               title="ArUco 마커 측정"
               sub="전방 카메라 → solvePnP → 로봇 기준 좌표"
             />
+          </div>
+        </div>
+
+        <div className="mt-6 rounded-lg border border-dashed border-neutral-700 p-3">
+          <p className="text-center text-xs text-neutral-400">
+            팀원 개발 모듈 (개별 개발, 주행 제어와는 통합 전)
+          </p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <Box title="웹 화면" sub="주문, 적재 완료 입력" />
+            <Box title="신호등 인식" sub="YOLO" />
+            <Box title="리뷰 감정 추론 + LCD 표정" sub="LLM" />
+            <Box title="초음파 장애물 감지" sub="낮은 장애물 감지" />
           </div>
         </div>
       </div>
