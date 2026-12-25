@@ -9,6 +9,7 @@ import {
 } from '../components/diagrams/TimSyncFigures'
 import DoosanDiagram from '../components/diagrams/DoosanDiagram'
 import Vision60Diagram from '../components/diagrams/Vision60Diagram'
+import DeliveryRobotDiagram from '../components/diagrams/DeliveryRobotDiagram'
 
 const figures = {
   'siemens-network': SiemensNetwork,
@@ -19,6 +20,7 @@ const diagrams = {
   'tim-sync': TimSyncDiagram,
   'doosan-exhibit': DoosanDiagram,
   'vision60-twin': Vision60Diagram,
+  'delivery-robot': DeliveryRobotDiagram,
 }
 
 function Photo({ src, caption, square }) {
