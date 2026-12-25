@@ -36,18 +36,6 @@ export default function DeliveryRobotDiagram() {
             />
           </div>
         </div>
-
-        <div className="mt-6 rounded-lg border border-dashed border-neutral-700 p-3">
-          <p className="text-center text-xs text-neutral-400">
-            팀원 개발 모듈 (개별 개발, 주행 제어와는 통합 전)
-          </p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            <Box title="웹 화면" sub="주문, 적재 완료 입력" />
-            <Box title="신호등 인식" sub="YOLO" />
-            <Box title="리뷰 감정 추론 + LCD 표정" sub="LLM" />
-            <Box title="초음파 장애물 감지" sub="낮은 장애물 감지" />
-          </div>
-        </div>
       </div>
 
       <p className="mt-4 flex items-center justify-center gap-2 text-xs text-neutral-500">

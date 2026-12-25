@@ -10,6 +10,7 @@ import {
 import DoosanDiagram from '../components/diagrams/DoosanDiagram'
 import Vision60Diagram from '../components/diagrams/Vision60Diagram'
 import DeliveryRobotDiagram from '../components/diagrams/DeliveryRobotDiagram'
+import DeliveryRobotArchitecture from '../components/diagrams/DeliveryRobotArchitecture'
 
 const figures = {
   'siemens-network': SiemensNetwork,
@@ -21,6 +22,10 @@ const diagrams = {
   'doosan-exhibit': DoosanDiagram,
   'vision60-twin': Vision60Diagram,
   'delivery-robot': DeliveryRobotDiagram,
+}
+
+const architectures = {
+  'delivery-robot': DeliveryRobotArchitecture,
 }
 
 function Photo({ src, caption, square }) {
@@ -64,6 +69,7 @@ export default function ProjectDetail() {
   }
 
   const Diagram = diagrams[project.id]
+  const Architecture = architectures[project.id]
   const prev = projects[index - 1]
   const next = projects[index + 1]
 
@@ -236,6 +242,16 @@ export default function ProjectDetail() {
                   <div className="mt-4">
                     <Diagram />
                   </div>
+                  {Architecture && (
+                    <>
+                      <h3 className="mt-8 font-semibold text-neutral-100">
+                        소프트웨어 구조와 통신
+                      </h3>
+                      <div className="mt-4">
+                        <Architecture />
+                      </div>
+                    </>
+                  )}
                 </section>
               )}
             </div>
