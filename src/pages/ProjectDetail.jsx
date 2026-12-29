@@ -13,12 +13,13 @@ import DeliveryRobotDiagram from '../components/diagrams/DeliveryRobotDiagram'
 import DeliveryRobotArchitecture from '../components/diagrams/DeliveryRobotArchitecture'
 import UnmannedMarketDiagram from '../components/diagrams/UnmannedMarketDiagram'
 import UnmannedMarketArchitecture from '../components/diagrams/UnmannedMarketArchitecture'
-import { AnnotationPath } from '../components/diagrams/UnmannedMarketFigures'
+import { AnnotationPath, ModelCompare } from '../components/diagrams/UnmannedMarketFigures'
 
 const figures = {
   'siemens-network': SiemensNetwork,
   'heidenhain-attempts': HeidenhainAttempts,
   'annotation-path': AnnotationPath,
+  'model-compare': ModelCompare,
 }
 
 const diagrams = {
