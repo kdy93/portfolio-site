@@ -66,7 +66,7 @@ export const projects = [
               src: '/images/projects/unmanned-market/pack-screen.mp4',
               poster: '/images/projects/unmanned-market/pack-screen-poster.jpg',
               caption:
-                '개선 후 포장 화면(4배속). 적재함 두 칸의 상품을 각각 노란색, 민트색 바구니로 옮기고, 적재함이 비면 상태가 DONE으로 바뀝니다.',
+                '개선 후 포장 화면(4배속, 앞부분의 재시도 구간 생략). 적재함 두 칸의 상품을 각각 노란색, 민트색 바구니로 옮기고, 적재함이 비면 상태가 DONE으로 바뀝니다.',
             },
           },
         ],
