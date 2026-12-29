@@ -12,6 +12,7 @@ import Vision60Diagram from '../components/diagrams/Vision60Diagram'
 import DeliveryRobotDiagram from '../components/diagrams/DeliveryRobotDiagram'
 import DeliveryRobotArchitecture from '../components/diagrams/DeliveryRobotArchitecture'
 import UnmannedMarketDiagram from '../components/diagrams/UnmannedMarketDiagram'
+import UnmannedMarketArchitecture from '../components/diagrams/UnmannedMarketArchitecture'
 import { AnnotationPath } from '../components/diagrams/UnmannedMarketFigures'
 
 const figures = {
@@ -30,6 +31,7 @@ const diagrams = {
 
 const architectures = {
   'delivery-robot': DeliveryRobotArchitecture,
+  'unmanned-market': UnmannedMarketArchitecture,
 }
 
 function Photo({ src, caption, square }) {
