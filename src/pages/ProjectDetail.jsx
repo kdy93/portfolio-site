@@ -11,10 +11,13 @@ import DoosanDiagram from '../components/diagrams/DoosanDiagram'
 import Vision60Diagram from '../components/diagrams/Vision60Diagram'
 import DeliveryRobotDiagram from '../components/diagrams/DeliveryRobotDiagram'
 import DeliveryRobotArchitecture from '../components/diagrams/DeliveryRobotArchitecture'
+import UnmannedMarketDiagram from '../components/diagrams/UnmannedMarketDiagram'
+import { AnnotationPath } from '../components/diagrams/UnmannedMarketFigures'
 
 const figures = {
   'siemens-network': SiemensNetwork,
   'heidenhain-attempts': HeidenhainAttempts,
+  'annotation-path': AnnotationPath,
 }
 
 const diagrams = {
@@ -22,6 +25,7 @@ const diagrams = {
   'doosan-exhibit': DoosanDiagram,
   'vision60-twin': Vision60Diagram,
   'delivery-robot': DeliveryRobotDiagram,
+  'unmanned-market': UnmannedMarketDiagram,
 }
 
 const architectures = {
