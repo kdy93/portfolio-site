@@ -13,13 +13,14 @@ import DeliveryRobotDiagram from '../components/diagrams/DeliveryRobotDiagram'
 import DeliveryRobotArchitecture from '../components/diagrams/DeliveryRobotArchitecture'
 import UnmannedMarketDiagram from '../components/diagrams/UnmannedMarketDiagram'
 import UnmannedMarketArchitecture from '../components/diagrams/UnmannedMarketArchitecture'
-import { AnnotationPath, ModelCompare } from '../components/diagrams/UnmannedMarketFigures'
+import { AnnotationPath, ModelCompare, YoloScope } from '../components/diagrams/UnmannedMarketFigures'
 
 const figures = {
   'siemens-network': SiemensNetwork,
   'heidenhain-attempts': HeidenhainAttempts,
   'annotation-path': AnnotationPath,
   'model-compare': ModelCompare,
+  'yolo-scope': YoloScope,
 }
 
 const diagrams = {
@@ -52,6 +53,43 @@ function Photo({ src, caption, square }) {
         </figcaption>
       )}
     </figure>
+  )
+}
+
+function Table({ columns, rows }) {
+  return (
+    <div className="mt-4 overflow-hidden rounded-xl border border-neutral-800">
+      <table className="w-full text-left text-sm break-keep">
+        <thead className="bg-neutral-900/60 text-xs text-neutral-400">
+          <tr>
+            {columns.map((c) => (
+              <th key={c} scope="col" className="px-3 py-2 font-medium sm:px-4">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([head, ...cells]) => (
+            <tr key={head} className="border-t border-neutral-800 align-top">
+              <th scope="row" className="px-3 py-2.5 font-normal text-neutral-300 sm:px-4">
+                {head}
+              </th>
+              {cells.map((c, i) => (
+                <td
+                  key={c}
+                  className={`px-3 py-2.5 sm:px-4 ${
+                    i === cells.length - 1 ? 'text-cyan-200' : 'text-neutral-400'
+                  }`}
+                >
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -191,9 +229,12 @@ export default function ProjectDetail() {
                       <h3 className="font-semibold text-neutral-100">
                         {para.title}
                       </h3>
-                      <p className="mt-1.5 leading-relaxed text-neutral-300">
-                        {para.text}
-                      </p>
+                      {[para.text].flat().map((t) => (
+                        <p key={t} className="mt-1.5 leading-relaxed text-neutral-300">
+                          {t}
+                        </p>
+                      ))}
+                      {para.table && <Table {...para.table} />}
                       {Figure && <Figure />}
                       {para.video && (
                         <figure className="mt-4">
